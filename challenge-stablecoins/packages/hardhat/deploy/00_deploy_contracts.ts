@@ -62,6 +62,8 @@ const deployContracts: DeployFunction = async function (hre: HardhatRuntimeEnvir
     from: deployer,
     args: [stablecoin.target],
     log: true,
+    maxFeePerGas: hre.ethers.parseUnits("5", "gwei").toString(), 
+    maxPriorityFeePerGas: hre.ethers.parseUnits("1.5", "gwei").toString(),
   });
   const DEX = await hre.ethers.getContract<Contract>("DEX", deployer);
 
@@ -69,6 +71,8 @@ const deployContracts: DeployFunction = async function (hre: HardhatRuntimeEnvir
     from: deployer,
     args: [DEX.target, ethPrice],
     log: true,
+    maxFeePerGas: hre.ethers.parseUnits("5", "gwei").toString(), 
+    maxPriorityFeePerGas: hre.ethers.parseUnits("1.5", "gwei").toString(),
   });
   const oracle = await hre.ethers.getContract<Contract>("Oracle", deployer);
 
@@ -76,6 +80,8 @@ const deployContracts: DeployFunction = async function (hre: HardhatRuntimeEnvir
     from: deployer,
     args: [stablecoin.target, futureEngineAddress, rateController.target],
     log: true,
+    maxFeePerGas: hre.ethers.parseUnits("5", "gwei").toString(), 
+    maxPriorityFeePerGas: hre.ethers.parseUnits("1.5", "gwei").toString(),
   });
   const staking = await hre.ethers.getContract<Contract>("MyUSDStaking", deployer);
 
@@ -84,6 +90,8 @@ const deployContracts: DeployFunction = async function (hre: HardhatRuntimeEnvir
     from: deployer,
     args: [oracle.target, stablecoin.target, staking.target, rateController.target],
     log: true,
+    maxFeePerGas: hre.ethers.parseUnits("5", "gwei").toString(), 
+    maxPriorityFeePerGas: hre.ethers.parseUnits("1.5", "gwei").toString(),
   });
   const engine = await hre.ethers.getContract<Contract>("MyUSDEngine", deployer);
 
